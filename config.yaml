@@ -1,0 +1,63 @@
+# MIXAR Configuration File
+
+# Application Settings
+app:
+  name: "MIXAR"
+  version: "1.0.0"
+  debug: false
+  environment: "production"
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  timeout: 300
+  cors_origins:
+    - "*"
+
+# Data Processing Settings
+processing:
+  batch_size: 10000
+  max_workers: 4
+  timeout: 3600
+  retry_attempts: 3
+  retry_delay: 5
+
+# Data Validation Settings
+validation:
+  strict_mode: true
+  skip_invalid: false
+  log_errors: true
+
+# Input/Output Settings
+data:
+  input_dir: "data/input"
+  output_dir: "data/output"
+  log_dir: "data/logs"
+  supported_formats:
+    - "csv"
+    - "json"
+    - "xml"
+
+# Logging Settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "data/logs/mixar.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Database Settings (Optional)
+database:
+  enabled: false
+  url: "postgresql://user:password@localhost:5432/mixar"
+  pool_size: 5
+  max_overflow: 10
+
+# Monitoring Settings
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  health_check_interval: 60
+

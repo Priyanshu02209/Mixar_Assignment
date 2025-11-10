@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  mixar:
+    build: .
+    container_name: mixar-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - APP_NAME=MIXAR
+      - ENVIRONMENT=production
+      - API_PORT=8000
+    restart: unless-stopped
+
+  # Optional: PostgreSQL database
+  # postgres:
+  #   image: postgres:15
+  #   container_name: mixar-db
+  #   environment:
+  #     - POSTGRES_DB=mixar
+  #     - POSTGRES_USER=mixar
+  #     - POSTGRES_PASSWORD=mixar
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+# volumes:
+#   postgres_data:
+
